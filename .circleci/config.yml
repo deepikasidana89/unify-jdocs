@@ -15,21 +15,14 @@ jobs:
     steps:
       - checkout
       - run:
-          name: Configure Git
-          command: |
-            git config user.email "balraj.goel@aexp.com"
-            git config user.name "Balraj Goel"
-      - add_ssh_keys:
-          fingerprints:
-            - "ba:ae:74:70:45:63:a9:33:de:a7:1e:85:b9:a7:c0:ac"
       - restore_cache:
           key: unify-jdocs-{{ checksum "pom.xml" }}
-      - run: mvn dependency:go-offline
+      - run: mvn -B clean package -DskipTests
       - save_cache: # saves the project dependencies
           paths:
             - ~/.m2
           key: unify-jdocs-{{ checksum "pom.xml" }}
-      - run: mvn install
-      - run: mvn --settings ".circleci/settings.xml" -B release:clean release:perform -P release
+      - run: mvn clean install -DskipTests
+      - run: mvn --settings ".circleci/settings.xml" -DskipTests clean deploy
 
 
