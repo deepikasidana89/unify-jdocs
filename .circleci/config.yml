@@ -14,7 +14,6 @@ jobs:
       - image: circleci/openjdk:8-jdk-stretch
     steps:
       - checkout
-      - run:
       - restore_cache:
           key: unify-jdocs-{{ checksum "pom.xml" }}
       - run: mvn -B clean package -DskipTests
