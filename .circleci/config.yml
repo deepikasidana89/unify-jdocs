@@ -21,7 +21,7 @@ jobs:
             git config user.name "Balraj Goel"
       - add_ssh_keys:
           fingerprints:
-            - "7e:49:45:c8:1f:b9:95:58:6c:a6:76:d8:93:7a:04:67"
+            - "ba:ae:74:70:45:63:a9:33:de:a7:1e:85:b9:a7:c0:ac"
       - restore_cache:
           key: unify-jdocs-{{ checksum "pom.xml" }}
       - run: mvn dependency:go-offline
