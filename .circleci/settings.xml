@@ -13,14 +13,14 @@
             <password>${env.GITHUB_EMAIL}</password>
         </server>
         <server>
-            <id>sign-artifacts</id>
+            <id>sign-artifacts1</id>
             <privateKey>${env.ORG_GRADLE_PROJECT_signingKey_base64}</privateKey>
             <passphrase>${env.ORG_GRADLE_PROJECT_signingPassword}</passphrase>
         </server>
     </servers>
     <profiles>
         <profile>
-            <id>ossrh</id>
+            <id>ossrh1</id>
             <activation>
                 <activeByDefault>true</activeByDefault>
             </activation>
