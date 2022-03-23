@@ -15,14 +15,14 @@ jobs:
     steps:
       - checkout
       - restore_cache:
-        #key: unify-jdocs-{{ checksum "pom.xml" }}
-        key: balraj
+          key: temp1
+          #key: unify-jdocs-{{ checksum "pom.xml" }}
       - run: mvn -B clean package -DskipTests
       - save_cache: # saves the project dependencies
           paths:
             - ~/.m2
+          key: temp1
           #key: unify-jdocs-{{ checksum "pom.xml" }}
-          key: balraj
       - run: mvn clean install -DskipTests
       - run: mvn --settings ".circleci/settings.xml" -DskipTests clean deploy -P release -e -X
 
