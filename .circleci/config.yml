@@ -14,13 +14,13 @@ jobs:
       - image: circleci/openjdk:8-jdk-stretch
     steps:
       - checkout
-      - restore_cache:
-          key: unify-jdocs-{{ checksum "pom.xml" }}
+ #     - restore_cache:
+#        key: unify-jdocs-{{ checksum "pom.xml" }}
       - run: mvn -B clean package -DskipTests
-      - save_cache: # saves the project dependencies
-          paths:
-            - ~/.m2
-          key: unify-jdocs-{{ checksum "pom.xml" }}
+ #     - save_cache: # saves the project dependencies
+  #        paths:
+   #         - ~/.m2
+    #      key: unify-jdocs-{{ checksum "pom.xml" }}
       - run: mvn clean install -DskipTests
       - run: mvn --settings ".circleci/settings.xml" -DskipTests clean deploy -P release -e -X
 
