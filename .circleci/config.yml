@@ -22,6 +22,6 @@ jobs:
             - ~/.m2
           key: unify-jdocs-{{ checksum "pom.xml" }}
       - run: mvn clean install -DskipTests
-      - run: mvn --settings ".circleci/settings.xml" -DskipTests clean deploy
+      - run: mvn --settings ".circleci/settings.xml" -DskipTests clean deploy -P release -e -X
 
 
