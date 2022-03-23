@@ -18,7 +18,7 @@
 
     <groupId>com.americanexpress.unify.jdocs</groupId>
     <artifactId>unify-jdocs</artifactId>
-    <version>0.0.28</version>
+    <version>0.0.29</version>
     <packaging>jar</packaging>
 
     <name>unify-jdocs</name>
@@ -160,7 +160,7 @@
                                 <goals>deploy nexus-staging:release</goals>
                             </configuration>
                         </plugin>
-                        <plugin>
+                        <!--<plugin>
                             <groupId>org.apache.maven.plugins</groupId>
                             <artifactId>maven-gpg-plugin</artifactId>
                             <version>3.0.1</version>
@@ -180,7 +180,7 @@
                                     </configuration>
                                 </execution>
                             </executions>
-                        </plugin>
+                        </plugin>-->
                     </plugins>
                 </pluginManagement>
             </build>
