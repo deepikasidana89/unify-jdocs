@@ -19,7 +19,7 @@
 
     <groupId>com.americanexpress.unify.jdocs</groupId>
     <artifactId>unify-jdocs</artifactId>
-    <version>0.0.35</version>
+    <version>0.0.36</version>
     <packaging>jar</packaging>
 
     <name>unify-jdocs</name>
