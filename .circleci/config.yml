@@ -11,7 +11,7 @@ workflows:
 jobs:
   build:
     docker:
-      - image: circleci/openjdk:8-jdk-stretch
+      - image: cimg/openjdk:8.0
     steps:
       - checkout
       - restore_cache:
