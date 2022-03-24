@@ -7,7 +7,6 @@ workflows:
       - build:
           context:
             - maven_central_credentials
-#            - code_signing_credentials
 jobs:
   build:
     docker:
@@ -16,12 +15,10 @@ jobs:
       - checkout
       - restore_cache:
           key: unify-jdocs-{{ checksum "pom.xml" }}
-      - run: mvn -B clean package -DskipTests
+      - run: mvn --settings ".circleci/settings.xml" -B -DskipTests clean deploy -P release -e -X
       - save_cache: # saves the project dependencies
           paths:
             - ~/.m2
           key: unify-jdocs-{{ checksum "pom.xml" }}
-      #      - run: mvn clean install -DskipTests
-      - run: mvn --settings ".circleci/settings.xml" -DskipTests clean deploy -P release -e -X
 
 
