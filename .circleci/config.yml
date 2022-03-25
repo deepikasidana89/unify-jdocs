@@ -15,7 +15,8 @@ jobs:
       - checkout
       - restore_cache:
           key: unify-jdocs-{{ checksum "pom.xml" }}
-      - run: mvn --settings ".circleci/settings.xml" -B -DskipTests clean deploy -P release -e -X
+      #      - run: mvn --settings ".circleci/settings.xml" -B -DskipTests clean deploy -P release -e -X
+      - run: mvn --settings ".circleci/settings.xml" -B -DskipTests clean deploy -e -X
       - save_cache: # saves the project dependencies
           paths:
             - ~/.m2

@@ -19,7 +19,7 @@
 
     <groupId>com.americanexpress.unify.jdocs</groupId>
     <artifactId>unify-jdocs</artifactId>
-    <version>0.0.35</version>
+    <version>0.0.37</version>
     <packaging>jar</packaging>
 
     <name>unify-jdocs</name>
@@ -138,33 +138,27 @@
     </build>
 
     <!--Profiles-->
-    <profiles>
-        <!--Profile release-->
-        <profile>
-            <id>release</id>
-            <!--            <activation>-->
-            <!--                <property>-->
-            <!--                    <name>performRelease</name>-->
-            <!--                    <value>true</value>-->
-            <!--                </property>-->
-            <!--            </activation>-->
-            <build>
-                <pluginManagement>
-                    <plugins>
-                        <plugin>
-                            <groupId>org.apache.maven.plugins</groupId>
-                            <artifactId>maven-release-plugin</artifactId>
-                            <version>2.5.3</version>
-                            <configuration>
-                                <releaseProfiles>release</releaseProfiles>
-                                <goals>deploy nexus-staging:release</goals>
-                            </configuration>
-                        </plugin>
-                    </plugins>
-                </pluginManagement>
-            </build>
-        </profile>
-    </profiles>
+    <!--    <profiles>-->
+    <!--        &lt;!&ndash;Profile release&ndash;&gt;-->
+    <!--        <profile>-->
+    <!--            <id>release</id>-->
+    <!--            <build>-->
+    <!--                <pluginManagement>-->
+    <!--                    <plugins>-->
+    <!--                        <plugin>-->
+    <!--                            <groupId>org.apache.maven.plugins</groupId>-->
+    <!--                            <artifactId>maven-release-plugin</artifactId>-->
+    <!--                            <version>2.5.3</version>-->
+    <!--                            <configuration>-->
+    <!--                                <releaseProfiles>release</releaseProfiles>-->
+    <!--                                <goals>deploy nexus-staging:release</goals>-->
+    <!--                            </configuration>-->
+    <!--                        </plugin>-->
+    <!--                    </plugins>-->
+    <!--                </pluginManagement>-->
+    <!--            </build>-->
+    <!--        </profile>-->
+    <!--    </profiles>-->
 
     <!--Use for Maven Deploy Plugin-->
     <distributionManagement>
